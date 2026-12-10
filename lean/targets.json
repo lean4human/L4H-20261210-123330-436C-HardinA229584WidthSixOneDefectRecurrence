@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123330-436C-HardinA229584WidthSixOneDefectRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the normalized one-defect counts $a(n)$ of the width-six three-color arrays defined below satisfy the empirical recurrence in OEIS A229584 for every integer $n\\ge 7$:\n\n$$a(n)=50a(n-1)-805a(n-2)+4662a(n-3)-12150a(n-4)+14580a(n-5)-6561a(n-6).$$\n\nThe equality is over $\\mathbb{Z}$.",
+          "title": "Hardin’s OEIS A229584 recurrence for width-six one-defect three-color strips",
+          "value": "The recurrence determines all longer width-six one-defect counts from six initial counts and gives an exact enumeration for this family of finite three-state antiferromagnetic Potts strips."
+        },
+        "zh": {
+          "statement": "证明下述宽度为六的三色数组恰有一个缺陷时的归一化计数 $a(n)$ 对每个整数 $n\\ge 7$ 都满足 OEIS A229584 中的经验递推式。\n\n$$a(n)=50a(n-1)-805a(n-2)+4662a(n-3)-12150a(n-4)+14580a(n-5)-6561a(n-6).$$\n\n该等式在整数环 $\\mathbb{Z}$ 中理解。",
+          "title": "Hardin 的 OEIS A229584：宽度为六的三色条带单缺陷计数递推",
+          "value": "该递推由六个初始计数决定其后的全部宽度为六的单缺陷计数，并精确刻画这族有限三态反铁磁 Potts 条带的计数规律。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229584, NAME, OFFSET (1,1), and FORMULA, first line (“Empirical: a(n) = 50*a(n-1) ...”). The recurrence is registered for n ≥ 7 in TrureTuring issue #30580, the first index with six positive predecessors.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited for OEIS A229584. The entry labels the recurrence empirical. TrureTuring issue #30580 specifies its starting index, and the cited fixed formalization proves the entire registered integer recurrence for literal normalized array counts.",
+        "revision": "761c5c1d63de80f01f900ab6d7508ae4a1e9253e",
+        "sha256": "eeda3c694424abd045d4dcec626bc2b4d98e0bb82a10f51488c615958f814951"
+      },
+      "state": "preparing",
+      "target_digest": "8409c9450df3b7cc36dafc6bef196d74b879ee781a7cdc7c7c987e07d2dbe18a"
+    }
+  }
 }
