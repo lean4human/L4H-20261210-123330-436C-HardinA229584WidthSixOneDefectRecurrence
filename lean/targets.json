@@ -24,6 +24,30 @@
           "value": "该递推由六个初始计数决定其后的全部宽度为六的单缺陷计数，并精确刻画这族有限三态反铁磁 Potts 条带的计数规律。"
         }
       },
+      "review": {
+        "boundary_cases": "At height one the antidiagonal family is empty. With zero natural shift the recurrence starts at height seven, where all predecessor indices are positive.",
+        "correspondence": {
+          "conclusion": "The equality has the signed coefficients +50, -805, +4662, -12150, +14580, -6561 at the six successive lags, with integer arithmetic at every allowed height.",
+          "correspondence": "The natural shift in Target.lean gives the source height by adding seven. At height N the right side evaluates all six literal counts from N minus one through N minus six.",
+          "definitions": "Fin n × Fin 6 → Fin 3 represents the whole array. The horizontal and antidiagonal images specify its bonds, equality of endpoint colors defines a mistake, and the lifted product order implements row-major color introduction.",
+          "hypotheses": "The count filters the full array space by exactly one mistake and row-major normalization. The recurrence is quantified over all integer heights at least seven with no other hypothesis.",
+          "reviewer": "site-review-a67KxcQ-CYB1JgNd2h58S4Gxp1UjsO4Kq3NzqYXLAeY",
+          "scope": "The target covers the fixed width-six recurrence only. The width-seven recurrence, full A229586 table, Barker generating function and recurrence minimality are outside the requested proposition.",
+          "source_statement": "The frozen README gives the empirical A229584 recurrence and the one-defect normalized count. The original OEIS NAME, OFFSET and first FORMULA line are its source, with the starting index supplied by the #30580 registration."
+        },
+        "dependencies": "The target imports Mathlib for finite domains, filtering, order, decidability and integer arithmetic. The separate proof reference uses the registered fixed TrureTuring declaration.",
+        "domains": "Row counts in the source sequence are positive integers. Cell and color labels have the finite ranges stated in the README, counts are natural cardinalities, and the recurrence is evaluated in ℤ.",
+        "evidence": {
+          "audit_sha256": "bf1d3009732c79c13833b8bd3255df403fb13be70a1da830988c6fa27e149c38",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3743fc07942501e6bb45372ae04db8e52e335d8a693160cfd5f0d7b8dc2a3d2e"
+        },
+        "nonvacuity": "For every positive height, use first row 0,0,1,0,1,0 and all subsequent rows 1,0,1,0,1,0. The only equal-color bond is the first horizontal bond, and the first zero precedes every one.",
+        "preparer": "site-publication-761c5c1d63de80f01f900ab6d7508ae4a1e9253e",
+        "reviewer": "site-review-a67KxcQ-CYB1JgNd2h58S4Gxp1UjsO4Kq3NzqYXLAeY",
+        "source_sha256": "eeda3c694424abd045d4dcec626bc2b4d98e0bb82a10f51488c615958f814951",
+        "target_digest": "8409c9450df3b7cc36dafc6bef196d74b879ee781a7cdc7c7c987e07d2dbe18a"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "761c5c1d63de80f01f900ab6d7508ae4a1e9253e",
         "sha256": "eeda3c694424abd045d4dcec626bc2b4d98e0bb82a10f51488c615958f814951"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8409c9450df3b7cc36dafc6bef196d74b879ee781a7cdc7c7c987e07d2dbe18a"
     }
   }
