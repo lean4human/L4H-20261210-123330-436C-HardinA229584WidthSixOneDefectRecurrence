@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, consider arrays $A:\\{0,\\ldots,n-1\\}\\times\\{0,\\ldots,5\\}\\to\\{0,1,2\\}$.",
+      "id": "array-domain",
+      "lean_fragment": "def hardin229584Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun A : Fin n × Fin 6 → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The horizontal bonds are $(i,j)$--$(i,j+1)$ for $0\\le i<n$ and $0\\le j<5$.",
+      "id": "horizontal-bonds",
+      "lean_fragment": "private def hardin229584Horizontal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.castSucc, j.succ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The antidiagonal bonds are $(i,j+1)$--$(i+1,j)$ for $0\\le i<n-1$ and $0\\le j<5$. Count each bond once, with no periodic bonds.",
+      "id": "antidiagonal-bonds",
+      "lean_fragment": "private def hardin229584Antidiagonal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.succ, j.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A mistake is a bond whose two colors agree.",
+      "id": "exactly-one-mistake",
+      "lean_fragment": "(E.filter fun e => r e.1 = t e.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read cells in row-major order, of rank $6i+j$. Each occurrence of a color $c$ must have an earlier occurrence of every color smaller than $c$. Colors need only be introduced in order and some may be absent.",
+      "id": "row-major-normalization",
+      "lean_fragment": "  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\nprivate abbrev hardin229584CellOrder (n : ℕ) : LinearOrder (Fin n × Fin 6) :=\n  LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the arrays with this normalization and exactly one mistake.",
+      "id": "counted-objects",
+      "lean_fragment": "    hardin229584Defects hardin229584Horizontal hardin229584Antidiagonal\n      (List.ofFn fun i j => A (i, j)) = 1 ∧ hardin229584Normal A).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the normalized one-defect counts $a(n)$ of the width-six three-color arrays defined below satisfy the empirical recurrence in OEIS A229584 for every integer $n\\ge 7$:",
+      "id": "index-and-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardin229584Count (n + 7) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=50a(n-1)-805a(n-2)+4662a(n-3)-12150a(n-4)+14580a(n-5)-6561a(n-6).$$\n\nThe equality is over $\\mathbb{Z}$.",
+      "id": "integer-recurrence",
+      "lean_fragment": "    (hardin229584Count (n + 7) : ℤ) =\n      50 * hardin229584Count (n + 6) - 805 * hardin229584Count (n + 5) +\n        4662 * hardin229584Count (n + 4) - 12150 * hardin229584Count (n + 3) +\n        14580 * hardin229584Count (n + 2) - 6561 * hardin229584Count (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-761c5c1d63de80f01f900ab6d7508ae4a1e9253e",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition fixes the two open-boundary bond families and expresses the six-lag equality over integers at every height from seven onward.",
+      "credit": "R. H. Hardin is credited for OEIS A229584. The entry labels its first formula empirical. TrureTuring issue #30580 registers the start index and the fixed HardinA229584Strip.result supplies the later formal proof.",
+      "motivation": "The numbers count normalized three-colorings of a finite six-column strip with exactly one equal-color bond. The empirical recurrence gives an exact relation between successive strip heights.",
+      "statement": "Prove that the normalized one-defect counts $a(n)$ of the width-six three-color arrays defined below satisfy the empirical recurrence in OEIS A229584 for every integer $n\\ge 7$:\n\n$$a(n)=50a(n-1)-805a(n-2)+4662a(n-3)-12150a(n-4)+14580a(n-5)-6561a(n-6).$$\n\nThe equality is over $\\mathbb{Z}$.",
+      "title": "Hardin’s OEIS A229584 recurrence for width-six one-defect three-color strips"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确了无周期边界的两类连边，并把从高度七起的六阶递推写成整数等式，覆盖全部允许高度。",
+      "credit": "OEIS A229584 条目署名 R. H. Hardin，第一条公式标为经验所得。TrureTuring 的第 30580 号登记明确起点，固定声明 HardinA229584Strip.result 给出后续形式化证明。",
+      "motivation": "计数对象是固定六列、按行归一化且恰有一条同色边的三色条带。经验递推联系不同高度的实际数组计数。",
+      "statement": "证明下述宽度为六的三色数组恰有一个缺陷时的归一化计数 $a(n)$ 对每个整数 $n\\ge 7$ 都满足 OEIS A229584 中的经验递推式。\n\n$$a(n)=50a(n-1)-805a(n-2)+4662a(n-3)-12150a(n-4)+14580a(n-5)-6561a(n-6).$$\n\n该等式在整数环 $\\mathbb{Z}$ 中理解。",
+      "title": "Hardin 的 OEIS A229584：宽度为六的三色条带单缺陷计数递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123330-436C-HardinA229584WidthSixOneDefectRecurrence",
+  "review_scope": {
+    "boundary_cases": "At height one the antidiagonal family is empty. With zero natural shift the recurrence starts at height seven, where all predecessor indices are positive.",
+    "correspondence": {
+      "conclusion": "The equality has the signed coefficients +50, -805, +4662, -12150, +14580, -6561 at the six successive lags, with integer arithmetic at every allowed height.",
+      "correspondence": "The natural shift in Target.lean gives the source height by adding seven. At height N the right side evaluates all six literal counts from N minus one through N minus six.",
+      "definitions": "Fin n × Fin 6 → Fin 3 represents the whole array. The horizontal and antidiagonal images specify its bonds, equality of endpoint colors defines a mistake, and the lifted product order implements row-major color introduction.",
+      "hypotheses": "The count filters the full array space by exactly one mistake and row-major normalization. The recurrence is quantified over all integer heights at least seven with no other hypothesis.",
+      "reviewer": "site-review-a67KxcQ-CYB1JgNd2h58S4Gxp1UjsO4Kq3NzqYXLAeY",
+      "scope": "The target covers the fixed width-six recurrence only. The width-seven recurrence, full A229586 table, Barker generating function and recurrence minimality are outside the requested proposition.",
+      "source_statement": "The frozen README gives the empirical A229584 recurrence and the one-defect normalized count. The original OEIS NAME, OFFSET and first FORMULA line are its source, with the starting index supplied by the #30580 registration."
+    },
+    "dependencies": "The target imports Mathlib for finite domains, filtering, order, decidability and integer arithmetic. The separate proof reference uses the registered fixed TrureTuring declaration.",
+    "domains": "Row counts in the source sequence are positive integers. Cell and color labels have the finite ranges stated in the README, counts are natural cardinalities, and the recurrence is evaluated in ℤ.",
+    "nonvacuity": "For every positive height, use first row 0,0,1,0,1,0 and all subsequent rows 1,0,1,0,1,0. The only equal-color bond is the first horizontal bond, and the first zero precedes every one.",
+    "preparer": "site-publication-761c5c1d63de80f01f900ab6d7508ae4a1e9253e",
+    "reviewer": "site-review-a67KxcQ-CYB1JgNd2h58S4Gxp1UjsO4Kq3NzqYXLAeY",
+    "source_sha256": "eeda3c694424abd045d4dcec626bc2b4d98e0bb82a10f51488c615958f814951",
+    "target_digest": "8409c9450df3b7cc36dafc6bef196d74b879ee781a7cdc7c7c987e07d2dbe18a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229584, NAME, OFFSET (1,1), and FORMULA, first line (“Empirical: a(n) = 50*a(n-1) ...”). The recurrence is registered for n ≥ 7 in TrureTuring issue #30580, the first index with six positive predecessors.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited for OEIS A229584. The entry labels the recurrence empirical. TrureTuring issue #30580 specifies its starting index, and the cited fixed formalization proves the entire registered integer recurrence for literal normalized array counts.",
+    "revision": "761c5c1d63de80f01f900ab6d7508ae4a1e9253e",
+    "sha256": "eeda3c694424abd045d4dcec626bc2b4d98e0bb82a10f51488c615958f814951"
+  },
+  "source_digest": "eeda3c694424abd045d4dcec626bc2b4d98e0bb82a10f51488c615958f814951",
+  "sources": {
+    "README.md": {
+      "sha256": "eeda3c694424abd045d4dcec626bc2b4d98e0bb82a10f51488c615958f814951"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate abbrev Hardin229584Row (q k : ℕ) := Fin k → Fin q\n\nprivate def hardin229584BondDefects {q k : ℕ}\n    (E : Finset (Fin k × Fin k)) (r t : Hardin229584Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\nprivate def hardin229584TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    Hardin229584Row q k → List (Hardin229584Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts => hardin229584BondDefects V r t + hardin229584BondDefects H t t +\n      hardin229584TailDefects H V t ts\n\nprivate def hardin229584Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Hardin229584Row q k) → ℕ\n  | [] => 0\n  | r :: rs => hardin229584BondDefects H r r + hardin229584TailDefects H V r rs\n\nprivate def hardin229584Horizontal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.castSucc, j.succ)\n\nprivate def hardin229584Antidiagonal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.succ, j.castSucc)\n\nprivate def hardin229584Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\nprivate abbrev hardin229584CellOrder (n : ℕ) : LinearOrder (Fin n × Fin 6) :=\n  LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective\n\nprivate def hardin229584Normal {n : ℕ} (A : Fin n × Fin 6 → Fin 3) : Prop :=\n  @hardin229584Canonical (Fin n × Fin 6) (hardin229584CellOrder n).toLT 3 A\n\nprivate instance hardin229584DecidableNormal {n : ℕ} (A : Fin n × Fin 6 → Fin 3) :\n    Decidable (hardin229584Normal A) := by\n  unfold hardin229584Normal hardin229584Canonical\n  change Decidable (∀ (i : Fin n × Fin 6) (b : Fin 3), b < A i →\n    ∃ j : Fin n × Fin 6, finProdFinEquiv j < finProdFinEquiv i ∧ A j = b)\n  infer_instance\n\n/-- Literal normalized counts of arrays with exactly one monochromatic bond. -/\ndef hardin229584Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun A : Fin n × Fin 6 → Fin 3 =>\n    hardin229584Defects hardin229584Horizontal hardin229584Antidiagonal\n      (List.ofFn fun i j => A (i, j)) = 1 ∧ hardin229584Normal A).card\n\n/-- The empirical recurrence in OEIS A229584 for every index at least seven. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardin229584Count (n + 7) : ℤ) =\n      50 * hardin229584Count (n + 6) - 805 * hardin229584Count (n + 5) +\n        4662 * hardin229584Count (n + 4) - 12150 * hardin229584Count (n + 3) +\n        14580 * hardin229584Count (n + 2) - 6561 * hardin229584Count (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "8409c9450df3b7cc36dafc6bef196d74b879ee781a7cdc7c7c987e07d2dbe18a"
+  },
+  "target_id": "proposition"
+}
