@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 1 the domain has one row and six cells. The target only evaluates counts at positive indices.",
+      "clause": "array-domain",
+      "conclusion": "The finite filter starts with every array of the specified shape and alphabet before applying the two predicates.",
+      "definitions": "Fin n enumerates zero through n minus one, Fin 6 enumerates zero through five, and Fin 3 supplies the three color labels.",
+      "dependencies": "Finset.univ and the finite function type enumerate arrays directly. No listed numerical sequence terms define the counts.",
+      "hypotheses": "The array has six columns and uses labels from zero through two. Individual label usage is governed by normalization.",
+      "nonvacuity": "A first row 0,0,1,0,1,0 followed by copies of 1,0,1,0,1,0 is an admissible example for every positive n.",
+      "quantifiers": "Each positive row count has all functions from its n by 6 index set to the same three labels as candidates.",
+      "scope_and_credit": "OEIS A229584 NAME specifies the n by 6 shape and labels 0 through 2. The Lean finite indices express that shape explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In one row there are precisely five horizontal bonds, ending at the pair of columns four and five.",
+      "clause": "horizontal-bonds",
+      "conclusion": "Within each row the only tested horizontal endpoint pairs are consecutive columns, each represented once.",
+      "definitions": "The Fin 5 image encodes (j,j+1). The first-row and tail cases apply the horizontal set within each row.",
+      "dependencies": "The indexed image is consumed by hardin229584Defects and its tail recursion through calls with the same row twice.",
+      "hypotheses": "The row index ranges over all rows and each column j is strictly below five, so each endpoint exists.",
+      "nonvacuity": "Columns zero and one in a single row give a valid horizontal bond even when there is no next row.",
+      "quantifiers": "For each row and each of the five values of j, exactly one consecutive-column horizontal bond is present.",
+      "scope_and_credit": "OEIS A229584 NAME specifies horizontal connections. The registered archive gives these exact nonperiodic endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-row strip has zero antidiagonal bonds. A two-row strip has one adjacent-row pair and five such bonds.",
+      "clause": "antidiagonal-bonds",
+      "conclusion": "The tested cross-row edge joins upper (i,j+1) to lower (i+1,j). Row and column edges stop at their array boundaries.",
+      "definitions": "The ordered column pair (j+1,j) addresses the upper and lower rows respectively, as passed by the recursion.",
+      "dependencies": "The successive List.ofFn rows and the tail recursion pass the current and next row in the order needed by the column pair.",
+      "hypotheses": "The upper row must have a successor and the upper column must be one through five for a cross-row bond.",
+      "nonvacuity": "In a two-row strip the upper cell in column one and the lower cell in column zero form an antidiagonal bond.",
+      "quantifiers": "For every consecutive pair of rows, all five choices of j below five are used exactly once.",
+      "scope_and_credit": "OEIS A229584 NAME specifies antidiagonal connections. The archives and the published examples agree with these endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero equal-color bonds and two equal-color bonds fail the equality test. The count includes a single horizontal defect.",
+      "clause": "exactly-one-mistake",
+      "conclusion": "Line 46 retains the array exactly when the total is one and the array satisfies the independent normalization predicate.",
+      "definitions": "The edge filter counts equal endpoint labels. The row recursion adds the horizontal and antidiagonal defect totals.",
+      "dependencies": "The predicate uses the cardinality of the edge filter and the finite sum over rows, then filters full arrays by equality to one.",
+      "hypotheses": "Only the two prescribed bond families enter the count, with each physical bond represented once.",
+      "nonvacuity": "The row 0,0,1,0,1,0 has one equal-color consecutive pair and no antidiagonal bonds when n = 1.",
+      "quantifiers": "For each candidate array every allowed bond is tested for endpoint equality and the total is compared with one.",
+      "scope_and_credit": "OEIS A229584 NAME says exactly one mistake. The source archive defines a mistake as a bond with equal endpoint colors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell in a positive-height strip has label zero. Introduction can stop after the second color.",
+      "clause": "row-major-normalization",
+      "conclusion": "The predicate selects exactly the arrays whose used labels are introduced sequentially in row-major order.",
+      "definitions": "The Fin n by Fin 6 product order is lifted along its flattening equivalence, of rank 6 times the row plus the column.",
+      "dependencies": "Normal specializes Canonical to the flattened order. Its finite decidability instance checks the same quantified formula.",
+      "hypotheses": "The implication asks for witnesses only for labels smaller than the color at a cell. Unused larger labels need no witnesses.",
+      "nonvacuity": "The array with first row 0,0,1,0,1,0 and later rows 1,0,1,0,1,0 uses two labels and meets the predicate.",
+      "quantifiers": "Every cell and every smaller label are quantified. For each smaller label there must exist an earlier cell with that label.",
+      "scope_and_credit": "OEIS A229584 NAME gives the row-major 0..2 introduction order. The registered archive explicitly allows a missing label.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first sequence index is one. Lean can also form a count at zero, which never enters the recurrence.",
+      "clause": "counted-objects",
+      "conclusion": "Hardin229584Count returns the literal normalized one-defect count at the stated row count.",
+      "definitions": "The cardinality is taken on the filtered space of functions representing entire arrays, and the count is a natural number.",
+      "dependencies": "The count is built from the product domain, exact bond sets, exact defect sum and normalization. It requires no initial-value assumptions.",
+      "hypotheses": "The two conditions are conjoined on the same array. The defect test uses its rows in their original order.",
+      "nonvacuity": "Every positive height admits the described two-label construction with its sole equal-color edge at the first horizontal bond.",
+      "quantifiers": "Each array of the fixed size is counted once if both the exact defect and normalization tests hold.",
+      "scope_and_credit": "The counted objects are those of the OEIS A229584 NAME and the TrureTuring #30580 registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At shift zero the equality is evaluated at index seven with predecessors six, five, four, three, two and one.",
+      "clause": "index-and-direction",
+      "conclusion": "The target asserts the recurrence itself as a universal equality, in the positive proof direction requested in the README.",
+      "definitions": "For a natural shift t, the left index is t plus seven. All six preceding indices are t plus six through t plus one.",
+      "dependencies": "The index conversion uses the positive offset one and a recurrence with six predecessor terms, independently of its proof.",
+      "hypotheses": "There is no further hypothesis on t or the recurrence and no supplied finite sequence values are required as premises.",
+      "nonvacuity": "Shift zero supplies an actual target instance. Every larger integer index has a unique natural shift.",
+      "quantifiers": "The source-side index N ranges over every integer at least seven. The Lean index is the unrestricted natural shift N minus seven.",
+      "scope_and_credit": "OEIS A229584 lists offset (1,1) and leaves the lower bound unstated. TrureTuring issue #30580 registers the bound seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index seven the last term is minus 6561 times a(1). There is no term at a(0).",
+      "clause": "integer-recurrence",
+      "conclusion": "The coefficients for lags one through six are +50, -805, +4662, -12150, +14580 and -6561 in that order.",
+      "definitions": "The left cast fixes the equality type as integers, and the right-hand products and signed operations use integers.",
+      "dependencies": "The statement depends on the literal count only. TrureTuring's fixed result discharges this equality over integers.",
+      "hypotheses": "The recurrence has no additional arithmetic assumptions and the six indices are positive for every allowed shift.",
+      "nonvacuity": "All counts are determined by finite filters at each index and the displayed equation includes the case of zero shift.",
+      "quantifiers": "Each natural shift has one integer equality of seven count terms, with all predecessor terms evaluated at that shift.",
+      "scope_and_credit": "OEIS A229584 FORMULA line one gives the empirical coefficients. The later Barker generating function is outside this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3743fc07942501e6bb45372ae04db8e52e335d8a693160cfd5f0d7b8dc2a3d2e",
+  "repository": "lean4human/L4H-20261210-123330-436C-HardinA229584WidthSixOneDefectRecurrence",
+  "reviewer_operation": "site-review-a67KxcQ-CYB1JgNd2h58S4Gxp1UjsO4Kq3NzqYXLAeY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README's problem-specific text supplies the whole obligation. The clauses cover the finite array domain, both nonperiodic bond families, the equal-color test and exact count, row-major normalization, the start index and positive proof direction, and every signed term of the integer recurrence. These match OEIS A229584 NAME, OFFSET and its first FORMULA line, with the explicit quantifier traced to registration #30580. The second empirical FORMULA line is Barker's generating function and does not add a clause to the registered recurrence.",
+  "source_digest": "eeda3c694424abd045d4dcec626bc2b4d98e0bb82a10f51488c615958f814951",
+  "target_id": "proposition"
+}
